@@ -11,12 +11,6 @@
       "source_kind": "user-local-script",
       "sha256": "0577c087609c4cdf9ac06356755b46af427eed2fdf4b32247937276102817025",
       "behavior_changes": false
-    },
-    {
-      "path": "scripts/ac-token.js",
-      "source_kind": "user-local-script",
-      "sha256": "02a736697b18e334120e62ab0d1dbcb7d9fb2b4f07cf0db89a4140185a6e55f4",
-      "behavior_changes": false
     }
   ],
   "rewrites": [
@@ -59,16 +53,6 @@
         "api.123278.com",
         "*.123pan.com",
         "*.123pan.cn"
-      ]
-    },
-    {
-      "path": "rewrites/ac-token.snippet",
-      "source_lines": [
-        571
-      ],
-      "script_reference_changes": "local filename → repository raw URL; regex/action unchanged",
-      "hostname": [
-        "gxkt.juhaolian.cn"
       ]
     }
   ],

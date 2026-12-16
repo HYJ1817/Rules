@@ -54,12 +54,13 @@ class RepositoryChecks(unittest.TestCase):
  def test_script_copy_hashes(self):
   meta=load('metadata/local-assets.json')
   self.assertEqual({Path(r['path']).name for r in meta['scripts']},{'123pan-adblock.js','123pan-qx-enhanced.js'})
-  self.assertEqual({p.name for p in (ROOT/'scripts').glob('*.js')},{Path(r['path']).name for r in meta['scripts']})
+  third=load('metadata/netease-module.json')
+  self.assertEqual({p.name for p in (ROOT/'scripts').glob('*.js')},{Path(r['path']).name for r in meta['scripts']} | {Path(third['script_path']).name})
   for r in meta['scripts']:
    self.assertFalse(r['behavior_changes']);self.assertEqual(hashlib.sha256((ROOT/r['path']).read_bytes()).hexdigest(),r['sha256'])
  def test_rewrites_and_local_script_dependencies(self):
   counts={'rewrites/keep-personal.snippet':8,'rewrites/123pan-personal.snippet':11}
-  self.assertEqual({'rewrites/'+p.name for p in (ROOT/'rewrites').glob('*.snippet')},set(counts))
+  self.assertEqual({'rewrites/'+p.name for p in (ROOT/'rewrites').glob('*.snippet')},set(counts) | {load('metadata/netease-module.json')['snippet_path']})
   self.assertEqual({r['path'] for r in load('metadata/local-assets.json')['rewrites']},set(counts))
   for r in load('metadata/local-assets.json')['rewrites']:
    rows=active(r['path']);hosts=[s for n,s in rows if s.startswith('hostname = ')]
@@ -146,6 +147,28 @@ class RepositoryChecks(unittest.TestCase):
    header=(ROOT/g['path']).read_text().splitlines()[:8]
    ref=next(line.split('Attribution and license: ',1)[1] for line in header if 'Attribution and license: ' in line)
    self.assertTrue((ROOT/g['path']).parent.joinpath(ref).resolve().is_file(),ref)
+ def test_netease_module_snapshot_and_notices(self):
+  meta=load('metadata/netease-module.json')
+  for key,kind in (('snippet_path','snippet_sha256'),('script_path','script_sha256'),('license_path','license_sha256'),('readme_path','readme_sha256')):
+   data=(ROOT/meta[key]).read_bytes();self.assertEqual(hashlib.sha256(data).hexdigest(),meta[kind],key)
+  self.assertIn('Copyright (c) 2026 Yu9191',(ROOT/meta['license_path']).read_text())
+  self.assertIn('MIT License',(ROOT/meta['license_path']).read_text().splitlines()[0])
+  self.assertIn('Quantumult X 远程重写',(ROOT/meta['readme_path']).read_text())
+  rows=[s for n,s in active(meta['snippet_path'])]
+  hosts=[s for s in rows if s.lower().startswith('hostname')]
+  self.assertEqual(len(hosts),1)
+  self.assertEqual([x.strip() for x in hosts[0].split('=',1)[1].split(',')],['music.163.com','ipv4.music.163.com','interface.music.163.com','interface3.music.163.com','interface9.music.163.com'])
+  url=[s for s in rows if s.startswith('^')]
+  filters=[s for s in rows if s.startswith('host, ')]
+  self.assertEqual((len(url),len(filters)),(18,5))
+  self.assertTrue(all(s.endswith(', reject') for s in filters))
+  self.assertEqual(sum(' url script-response-body ' in s for s in url),9)
+  self.assertEqual(sum(' url script-echo-response ' in s for s in url),1)
+  self.assertEqual(sum(' url reject-dict' in s for s in url),8)
+  own='https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/'
+  refs=[s.split(' url script-',1)[1].split(' ',1)[1].split('#',1)[0] for s in url if ' url script-' in s]
+  self.assertEqual(len(refs),10);self.assertTrue(all(u.startswith(own) and (ROOT/'scripts'/u[len(own):]).is_file() for u in refs))
+  self.assertFalse(any('githubdulong' in s for s in rows))
  def test_non_service_third_party_files_not_mirrored(self):
   for remote in ('rules/ChinaMax.list','rules/Ai.yaml','rules/Facebook.list','rules/YouTube.list','rules/Google.list','rules/Apple.list'):
    self.assertFalse((ROOT/remote).exists(),remote)

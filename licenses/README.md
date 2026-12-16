@@ -41,6 +41,14 @@
 
 见 [third-party/blackmatrix7/data-sources/README.md](../third-party/blackmatrix7/data-sources/README.md)。二级来源与上游的许可兼容性、具体适用版本和历史权利链尚未确认；这些副本不能替代对权利人的确认。
 
+## 网易云音乐去广告模块（MIT）
+
+- 上游原作者/项目：Yu9191/NeteasemusicAd；原仓库在 2026-12-16 查询为 404。
+- 本仓采用镜像维护者 githubdulong/Script 的备份提交 `38901f5d3870594c3114e1bef249b71518e1b161`，路径 `BabyBackup/NeteasemusicAd/`。
+- 许可：MIT License，Copyright (c) 2026 Yu9191，原文保存在 [netease-Yu9191-MIT.txt](netease-Yu9191-MIT.txt)。上游备份 README 原样保存在 [third-party/Yu9191/NeteasemusicAd/README.md](../third-party/Yu9191/NeteasemusicAd/README.md)，其中含有原作者的免责声明与使用提示，不再另加本仓限制。
+- 文件：`scripts/wyyad.js` 原样副本，脚本作者标注的最新构建时间为 2026-11-25 19:00:19 (UTC+8)；`rewrites/netease-personal.snippet` 由同提交的 `wyy.quanx.conf` 整理为 plain snippet，脚本引用改到本仓 Raw，规则正则、动作、参数片段、host 拒绝及 hostname 保持不变。该片段需要启用资源解析器。
+- 来源、校验值和统计见 [metadata/netease-module.json](../metadata/netease-module.json)。再分发时保留 MIT 版权与许可原文。
+
 ## 使用与再分发
 
 分发或修改四组列表时，请保留上游版权及许可文本、上游声明、来源提交和本仓的修改说明，不额外限制收件人按 GPL-2.0 享有的权利。来源与校验值见 [metadata/service-snapshots.json](../metadata/service-snapshots.json) 和 [sources.md](../sources.md)。

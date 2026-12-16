@@ -21,7 +21,7 @@ emby.list：对旧仓忠实复制，保留 25 条 DOMAIN-SUFFIX 和 2 条 DOMAIN
 
 services-ai.list、services-apps.list、services-x.list、services-telegram.list：固定服务快照，按原逻辑顺序及实际策略列使用，不添加统一 force-policy。不要为减少引用而跨合集重排；更新与署名要求见 [services.md](services.md) 和 [licenses/README.md](../licenses/README.md)。
 
-两个重写片段一起携带 hostname。脚本地址改为本仓 Raw 链接，规则的匹配表达式、执行动作和脚本逻辑未重写。未生成一键全部安装入口，避免将尚未处理重叠的功能同时启用。
+Keep、123 云盘和网易云三个重写片段都携带 hostname。Keep、123 云盘片段引用本仓脚本；网易云片段来自 MIT 备份并指向 `scripts/wyyad.js`，需要启用资源解析器处理其 host 拒绝规则。网易云上游备份更新时人工核对脚本校验、片段差异与MIT声明，再同步。
 
 ## 当前脚本边界
 

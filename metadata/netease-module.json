@@ -1,0 +1,29 @@
+{
+  "snippet_path": "rewrites/netease-personal.snippet",
+  "snippet_sha256": "1aae244026b6d673417ccafb9be9c32cd18bceceb6da0a1097c15f152e38a3e4",
+  "script_path": "scripts/wyyad.js",
+  "script_sha256": "a903f5c79f69e2eb82428318f454c26d311c1d77cec13a9e827d3008119c14ce",
+  "license_path": "licenses/netease-Yu9191-MIT.txt",
+  "license_sha256": "2211dc64bd08055444e037a9904f9927dbcc2a552b6f17e710d365fb6f0d9079",
+  "readme_path": "third-party/Yu9191/NeteasemusicAd/README.md",
+  "readme_sha256": "c0138701e032fab6edaa3b6dc3b777620d73d2a47e878e0d75341b6410f13637",
+  "upstream_repo": "githubdulong/Script",
+  "upstream_upstream": "Yu9191/NeteasemusicAd",
+  "source_commit": "38901f5d3870594c3114e1bef249b71518e1b161",
+  "source_config_path": "BabyBackup/NeteasemusicAd/wyy.quanx.conf",
+  "source_config_sha256": "efdef939db0993f389b745e9a1c8fe4418fda4755125a1eb1d8848aef752fdc7",
+  "source_script_path": "BabyBackup/NeteasemusicAd/wyyad.js",
+  "source_script_sha256": "a903f5c79f69e2eb82428318f454c26d311c1d77cec13a9e827d3008119c14ce",
+  "script_build_time": "2026-11-25 19:00:19 (UTC+8)",
+  "license": "MIT (Copyright (c) 2026 Yu9191)",
+  "counts": {
+    "total_rules": 23,
+    "url_rules": 18,
+    "script_response_body": 9,
+    "script_echo_response": 1,
+    "reject_dict": 8,
+    "host_reject": 5,
+    "hostnames": 5
+  },
+  "changes": "flattened QX rewrite/config sections into a plain snippet; script URL changed from backup repo to this repository; all regexes, actions, option fragments, host rules and hostname unchanged"
+}

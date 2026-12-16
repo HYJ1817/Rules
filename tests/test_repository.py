@@ -1,4 +1,4 @@
-import hashlib,ipaddress,json,re,unittest
+import hashlib,ipaddress,json,re,subprocess,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def load(name): return json.loads((ROOT/name).read_text())
@@ -95,6 +95,60 @@ class RepositoryChecks(unittest.TestCase):
   for n,value in keywords.items():
    self.assertEqual(rows[n]['action'],'published');self.assertEqual(rows[n]['rule_type'],'host-keyword');self.assertEqual(rows[n]['value'],value)
   for n in (402,404):self.assertEqual(rows[n]['action'],'local-only')
+ def test_service_snapshots_and_policy_mapping(self):
+  meta=load('metadata/service-snapshots.json')
+  self.assertEqual(meta['upstream_commit'],'0b6897dc17e0c513d25449c935a9694818e32f0c')
+  self.assertEqual(meta['rule_total'],190)
+  self.assertEqual([s['rule_count'] for s in meta['sources']],[35,3,13,35,31,33,40])
+  mapping={'OpenAI':'AI','Claude':'AI','Gemini':'AI','TikTok':'TikTok','GitHub':'GitHub','Twitter':'X/Facebook','Telegram':'Telegram'}
+  allowed={'host','host-suffix','host-keyword','host-wildcard','user-agent','ip-cidr','ip6-cidr','ip-asn'}
+  mapped={}
+  for s in meta['sources']:
+   raw=(ROOT/s['snapshot_path']).read_bytes()
+   self.assertEqual(hashlib.sha256(raw).hexdigest(),s['sha256'])
+   self.assertEqual(s['policy'],mapping[s['name']])
+   rows=[]
+   for line in raw.decode('utf-8-sig').splitlines():
+    if not line.strip() or line.lstrip().startswith(('#',';','//')):continue
+    c=[v.strip() for v in line.split(',')];self.assertEqual(len(c),3,line)
+    t=c[0].lower();self.assertIn(t,allowed)
+    rows.append((t,c[1],mapping[s['name']]))
+   self.assertEqual(len(rows),s['rule_count']);mapped[s['name']]=rows
+  self.assertEqual([g['path'] for g in meta['groups']],['rules/services-ai.list','rules/services-apps.list','rules/services-x.list','rules/services-telegram.list'])
+  actual_sequence=[]
+  for g in meta['groups']:
+   rows=native(g['path']);self.assertEqual(len(rows),g['rule_count'])
+   expected=[r for name in g['sources'] for r in mapped[name]]
+   self.assertEqual(rows,expected)
+   actual_sequence.extend(rows)
+  self.assertEqual(len(actual_sequence),190)
+  self.assertEqual(len([r for r in actual_sequence if r[0]=='user-agent']),1)
+  self.assertEqual(len([r for r in actual_sequence if r[0] in ('ip-cidr','ip6-cidr','ip-asn')]),24)
+ def test_service_generator_is_reproducible_offline(self):
+  run=subprocess.run([sys.executable,str(ROOT/'tools/build_services.py')],cwd=ROOT,capture_output=True,text=True,timeout=20)
+  self.assertEqual(run.returncode,0,run.stderr)
+  lines=run.stdout.strip().splitlines();self.assertEqual(len(lines),4)
+  self.assertTrue(all(line.startswith('Verified rules/services-') for line in lines),lines)
+ def test_service_license_and_notices_preserved(self):
+  meta=load('metadata/service-snapshots.json')
+  lic=ROOT/meta['license_path'];txt=lic.read_text()
+  self.assertEqual(hashlib.sha256(lic.read_bytes()).hexdigest(),meta['license_sha256'])
+  self.assertIn('GNU GENERAL PUBLIC LICENSE',txt[:100]);self.assertIn('Version 2, June 1991',txt[:200])
+  notice=ROOT/meta['notices']['root_readme']
+  self.assertEqual(hashlib.sha256(notice.read_bytes()).hexdigest(),meta['notices']['root_readme_sha256'])
+  up=notice.read_text();self.assertIn('禁止任何公众号',up);self.assertIn('24小时',up);self.assertIn('并及时删除',up)
+  for name,rel in meta['notices']['service_readmes'].items():
+   self.assertIn('请不要对外宣传本项目',(ROOT/rel).read_text(),name)
+  for rel in ('licenses/README.md','third-party/blackmatrix7/data-sources/README.md','third-party/blackmatrix7/data-sources/licenses/CC-BY-SA-4.0.txt','third-party/blackmatrix7/data-sources/licenses/SVE1R-MIT.txt','third-party/blackmatrix7/data-sources/licenses/AGPL-3.0.txt','third-party/blackmatrix7/data-sources/licenses/Loyalsoldier-GPL-3.0.txt'):
+   self.assertTrue((ROOT/rel).is_file(),rel)
+  self.assertIn('Copyright (c) 2020 SVE1R',(ROOT/'third-party/blackmatrix7/data-sources/licenses/SVE1R-MIT.txt').read_text())
+  for g in meta['groups']:
+   header=(ROOT/g['path']).read_text().splitlines()[:8]
+   ref=next(line.split('Attribution and license: ',1)[1] for line in header if 'Attribution and license: ' in line)
+   self.assertTrue((ROOT/g['path']).parent.joinpath(ref).resolve().is_file(),ref)
+ def test_non_service_third_party_files_not_mirrored(self):
+  for remote in ('rules/ChinaMax.list','rules/Ai.yaml','rules/Facebook.list','rules/YouTube.list','rules/Google.list','rules/Apple.list'):
+   self.assertFalse((ROOT/remote).exists(),remote)
  def test_inventory_has_no_private_subscription(self):
   data=load('metadata/upstreams.json');self.assertTrue(data['no_third_party_script_mirroring'])
   for r in data['resources']:

@@ -1,0 +1,67 @@
+# Rules / Quantumult X / services-ai.list
+# 固定服务快照，按需手动复查；不自动跟随上游更新。
+# 来源：blackmatrix7/ios_rule_script；匹配类型、值与顺序保留，仅绑定现用策略。
+# Modifications (2026-12-16): grouped, policy bound, type lowercased, spacing normalized.
+# Source commit: 0b6897dc17e0c513d25449c935a9694818e32f0c
+# Attribution and license: ../licenses/blackmatrix7-GPL-2.0.txt
+# 混合策略文件，不添加统一 force-policy；不要随意跨组合并或调整顺序。
+
+# === OpenAI -> AI ===
+# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/OpenAI/OpenAI.list
+host, browser-intake-datadoghq.com, AI
+host, chat.openai.com.cdn.cloudflare.net, AI
+host, openai-api.arkoselabs.com, AI
+host, openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net, AI
+host, openaicomproductionae4b.blob.core.windows.net, AI
+host, production-openaicom-storage.azureedge.net, AI
+host, static.cloudflareinsights.com, AI
+host-suffix, ai.com, AI
+host-suffix, algolia.net, AI
+host-suffix, api.statsig.com, AI
+host-suffix, auth0.com, AI
+host-suffix, chatgpt.com, AI
+host-suffix, chatgpt.livekit.cloud, AI
+host-suffix, client-api.arkoselabs.com, AI
+host-suffix, events.statsigapi.net, AI
+host-suffix, featuregates.org, AI
+host-suffix, host.livekit.cloud, AI
+host-suffix, identrust.com, AI
+host-suffix, intercom.io, AI
+host-suffix, intercomcdn.com, AI
+host-suffix, launchdarkly.com, AI
+host-suffix, oaistatic.com, AI
+host-suffix, oaiusercontent.com, AI
+host-suffix, observeit.net, AI
+host-suffix, openai.com, AI
+host-suffix, openaiapi-site.azureedge.net, AI
+host-suffix, openaicom.imgix.net, AI
+host-suffix, segment.io, AI
+host-suffix, sentry.io, AI
+host-suffix, stripe.com, AI
+host-suffix, turn.livekit.cloud, AI
+host-keyword, openai, AI
+ip-cidr, 24.199.123.28/32, AI
+ip-cidr, 64.23.132.171/32, AI
+ip-asn, 20473, AI
+
+# === Claude -> AI ===
+# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Claude/Claude.list
+host, cdn.usefathom.com, AI
+host-suffix, anthropic.com, AI
+host-suffix, claude.ai, AI
+
+# === Gemini -> AI ===
+# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Gemini/Gemini.list
+host, ai.google.dev, AI
+host, alkalimakersuite-pa.clients6.google.com, AI
+host, makersuite.google.com, AI
+host-suffix, bard.google.com, AI
+host-suffix, deepmind.com, AI
+host-suffix, deepmind.google, AI
+host-suffix, gemini.google.com, AI
+host-suffix, generativeai.google, AI
+host-suffix, proactivebackend-pa.googleapis.com, AI
+host-suffix, apis.google.com, AI
+host-keyword, colab, AI
+host-keyword, developerprofiles, AI
+host-keyword, generativelanguage, AI

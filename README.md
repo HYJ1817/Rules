@@ -13,8 +13,7 @@
 | [rules/emby.list](rules/emby.list) | 从旧 Emby- 仓库逐字节复制的 27 条启用规则 | 保持原始两列 DOMAIN 格式；引用需资源解析器和目标策略 |
 | [rewrites/keep-personal.snippet](rewrites/keep-personal.snippet) | 8 条 Keep 个人处理及必要 hostname | 与独立 KeepAds/大合集存在重叠，配置阶段选定主来源 |
 | [rewrites/123pan-personal.snippet](rewrites/123pan-personal.snippet) | 11 条云盘响应展示与广告字段处理 | 高维护，脚本未改变逻辑，不代表服务端权益 |
-| [rewrites/ac-token.snippet](rewrites/ac-token.snippet) | 1 条空调请求头 token 捕获 | 无 token 值，运行态 prefs 必须留本地 |
-| [scripts/](scripts/) | 三个当前使用的本地脚本原样副本 | SHA256 记录于 metadata/local-assets.json |
+| [scripts/](scripts/) | 两个当前保留的云盘脚本原样副本 | SHA256 记录于 metadata/local-assets.json |
 | [metadata/](metadata/) | 逐条分流处置、来源、校验值及上游清单 | 不包含完整原配置或私密端点值 |
 | [docs/maintenance.md](docs/maintenance.md) | 维护等级、上游职责及升级注意事项 | 按实际变化更新 |
 | [docs/migration.md](docs/migration.md) | 本轮决定与后续配置切换检查表 | 配置阶段再执行 |
@@ -40,7 +39,6 @@
 - [Emby 原始规则 Raw](https://raw.githubusercontent.com/HYJ1817/Rules/main/rules/emby.list)
 - [Keep 片段 Raw](https://raw.githubusercontent.com/HYJ1817/Rules/main/rewrites/keep-personal.snippet)
 - [123 云盘片段 Raw](https://raw.githubusercontent.com/HYJ1817/Rules/main/rewrites/123pan-personal.snippet)
-- [空调捕获片段 Raw](https://raw.githubusercontent.com/HYJ1817/Rules/main/rewrites/ac-token.snippet)
 
 personal.list、media-extra.list 是原生 QX 三列分流；emby.list 为忠实复制的两列 DOMAIN 清单，不能在不解析、不指定策略的前提下假设可直接加载。
 

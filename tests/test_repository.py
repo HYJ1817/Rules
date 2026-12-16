@@ -53,11 +53,14 @@ class RepositoryChecks(unittest.TestCase):
    c=s.split(',');self.assertEqual(len(c),2);self.assertIn(c[0],{'DOMAIN-SUFFIX','DOMAIN-KEYWORD'})
  def test_script_copy_hashes(self):
   meta=load('metadata/local-assets.json')
-  self.assertEqual({Path(r['path']).name for r in meta['scripts']},{'ac-token.js','123pan-adblock.js','123pan-qx-enhanced.js'})
+  self.assertEqual({Path(r['path']).name for r in meta['scripts']},{'123pan-adblock.js','123pan-qx-enhanced.js'})
+  self.assertEqual({p.name for p in (ROOT/'scripts').glob('*.js')},{Path(r['path']).name for r in meta['scripts']})
   for r in meta['scripts']:
    self.assertFalse(r['behavior_changes']);self.assertEqual(hashlib.sha256((ROOT/r['path']).read_bytes()).hexdigest(),r['sha256'])
  def test_rewrites_and_local_script_dependencies(self):
-  counts={'rewrites/keep-personal.snippet':8,'rewrites/123pan-personal.snippet':11,'rewrites/ac-token.snippet':1}
+  counts={'rewrites/keep-personal.snippet':8,'rewrites/123pan-personal.snippet':11}
+  self.assertEqual({'rewrites/'+p.name for p in (ROOT/'rewrites').glob('*.snippet')},set(counts))
+  self.assertEqual({r['path'] for r in load('metadata/local-assets.json')['rewrites']},set(counts))
   for r in load('metadata/local-assets.json')['rewrites']:
    rows=active(r['path']);hosts=[s for n,s in rows if s.startswith('hostname = ')]
    self.assertEqual(len(hosts),1);self.assertEqual(hosts[0].split('=',1)[1].strip(),', '.join(r['hostname']))

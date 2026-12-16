@@ -1,6 +1,5 @@
 # Original copied assets are byte-verified; do not normalize EOL or trim them.
 rules/emby.list -text
 scripts/*.js -text
-# Two source scripts contain existing end-of-line spaces. Preserve exact hashes.
+# This source script contains existing end-of-line spaces. Preserve its exact hash.
 scripts/123pan-adblock.js whitespace=-blank-at-eol
-scripts/ac-token.js whitespace=-blank-at-eol

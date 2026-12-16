@@ -2,8 +2,8 @@
 
 ## 本仓来源
 
-1. rules/personal.list、rules/media-extra.list 与三个 rewrites 片段来源于 2026-12-16 的用户本地 QX 导出。本仓不保存原配置，使用原行号追溯用途及处置，不保存留本地端点的值。
-2. scripts 下三个 JS 由用户授权从当前 Scripts 目录复制，无行为修改；不能因为重新打包就声称修复了原脚本的兼容性问题。脚本 SHA256 在 metadata/local-assets.json。
+1. rules/personal.list、rules/media-extra.list 与两个 rewrites 片段来源于 2026-12-16 的用户本地 QX 导出。本仓不保存原配置，使用原行号追溯用途及处置，不保存留本地端点的值。
+2. scripts 下两个云盘 JS 由用户授权从当前 Scripts 目录复制，无行为修改；不能因为重新打包就声称修复了原脚本的兼容性问题。脚本 SHA256 在 metadata/local-assets.json。
 3. rules/emby.list 从 HYJ1817/Emby- 的提交 3d8a032624618a8723d1c68b9d725d1582645a49 复制，1151 字节，SHA256 为 556cc760185500056060d60fe9323105b9af8c9e533d2432f496c20cb1e315b4。保留原注释、停用行、拼写与格式。
 4. 不迁移旧仓的 Claude、grok 文件，不删除旧仓历史。本轮不会修改或归档旧仓。
 

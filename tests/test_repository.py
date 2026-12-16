@@ -157,14 +157,19 @@ class RepositoryChecks(unittest.TestCase):
   rows=[s for n,s in active(meta['snippet_path'])]
   hosts=[s for s in rows if s.lower().startswith('hostname')]
   self.assertEqual(len(hosts),1)
-  self.assertEqual([x.strip() for x in hosts[0].split('=',1)[1].split(',')],['music.163.com','ipv4.music.163.com','interface.music.163.com','interface3.music.163.com','interface9.music.163.com'])
+  self.assertEqual([x.strip() for x in hosts[0].split('=',1)[1].split(',')],['music.163.com','ipv4.music.163.com','ipv6.music.163.com','interface.music.163.com','interface3.music.163.com','interface9.music.163.com','interface*.music.163.com'])
   url=[s for s in rows if s.startswith('^')]
   filters=[s for s in rows if s.startswith('host, ')]
-  self.assertEqual((len(url),len(filters)),(18,5))
+  self.assertEqual((len(url),len(filters)),(19,5))
   self.assertTrue(all(s.endswith(', reject') for s in filters))
   self.assertEqual(sum(' url script-response-body ' in s for s in url),9)
   self.assertEqual(sum(' url script-echo-response ' in s for s in url),1)
-  self.assertEqual(sum(' url reject-dict' in s for s in url),8)
+  self.assertEqual(sum(' url reject-dict' in s for s in url),9)
+  import re
+  extra=meta['local_supplement']['rule'].split(' url ')[0]
+  for probe in ('https://music.163.com/eapi/ad/loading/judge','https://ipv6.music.163.com/api/ad/prefetch/select','https://interface2.music.163.com/neapi/ad/loading/current','https://interface.music.163.com/xeapi/ad/flow/get'):
+   self.assertTrue(re.search(extra,probe),probe)
+  self.assertFalse(re.search(extra,'https://music.163.com/api/ad/listening/get'))
   own='https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/'
   refs=[s.split(' url script-',1)[1].split(' ',1)[1].split('#',1)[0] for s in url if ' url script-' in s]
   self.assertEqual(len(refs),10);self.assertTrue(all(u.startswith(own) and (ROOT/'scripts'/u[len(own):]).is_file() for u in refs))

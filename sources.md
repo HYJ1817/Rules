@@ -7,7 +7,7 @@
 3. `rules/emby.list` 从 HYJ1817/Emby- 的提交 `3d8a032624618a8723d1c68b9d725d1582645a49` 复制，1151 字节，SHA256 为 `556cc760185500056060d60fe9323105b9af8c9e533d2432f496c20cb1e315b4`。保留原注释、停用行、拼写与格式。
 4. 不迁移旧仓的 Claude、grok 文件，不删除旧仓历史。
 5. `rules/services-*.list` 是 blackmatrix7 七项服务的固定快照，上游和修改见下节。
-6. `rewrites/netease-personal.snippet` 与 `scripts/wyyad.js` 取自 Yu9191/NeteasemusicAd 的新版备份 `githubdulong/Script` 提交 `38901f5d3870594c3114e1bef249b71518e1b161`，MIT 许可。脚本逐字节保留；片段把脚本链接改到本仓 Raw，规则、动作、参数与主机名保持一致。原项目仓库当前 404，详细来源与许可见 `metadata/netease-module.json`、`licenses/README.md`。
+6. `rewrites/netease-personal.snippet` 与 `scripts/wyyad.js` 取自 Yu9191/NeteasemusicAd 的新版备份 `githubdulong/Script` 提交 `38901f5d3870594c3114e1bef249b71518e1b161`，MIT 许可。脚本逐字节保留；片段把脚本链接改到本仓 Raw，上游规则、动作与参数保持一致。2026-12-17 另加一条开屏/预取接口变体补充规则及两个主机名，单独记于 `metadata/netease-module.json`。原项目仓库当前 404，详细来源与许可见 `metadata/netease-module.json`、`licenses/README.md`。
 
 ## 服务快照来源
 

@@ -1,0 +1,18 @@
+# Runtime credentials and exported full configurations must never be committed.
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.db
+*.sqlite
+*.sqlite3
+quantumult_*.conf
+prefs*.json
+box*.json
+box*.dat
+*.log
+__pycache__/
+*.pyc
+.DS_Store

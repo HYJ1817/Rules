@@ -1,0 +1,457 @@
+{
+  "checked_date": "2026-12-16",
+  "download_user_agent": "Quantumult X",
+  "no_third_party_script_mirroring": true,
+  "resources": [
+    {
+      "source_line": 35,
+      "kind": "general",
+      "label": "parser",
+      "url": "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 157,
+      "kind": "filter_remote",
+      "label": "ChatGPT",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/OpenAI/OpenAI.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 158,
+      "kind": "filter_remote",
+      "label": "Claude",
+      "url": "https://raw.githubusercontent.com/HYJ1817/Emby-/refs/heads/main/Claude",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "not-migrated-old-Claude-reference"
+    },
+    {
+      "source_line": 159,
+      "kind": "filter_remote",
+      "label": "Gemini",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Gemini/Gemini.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 160,
+      "kind": "filter_remote",
+      "label": "墨鱼AI",
+      "url": "https://ddgksf2013.top/filter/Ai.yaml",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 161,
+      "kind": "filter_remote",
+      "label": "Rex模块",
+      "url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/rules/fw-modules.qx.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "reuse-fw-modules"
+    },
+    {
+      "source_line": 162,
+      "kind": "filter_remote",
+      "label": "Emby",
+      "url": "https://raw.githubusercontent.com/HYJ1817/Emby-/refs/heads/main/emby.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "replaced-by-exact-emby-copy-after-config-switch"
+    },
+    {
+      "source_line": 163,
+      "kind": "filter_remote",
+      "label": "TikTok",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/TikTok/TikTok.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 164,
+      "kind": "filter_remote",
+      "label": "GitHub",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/GitHub/GitHub.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 165,
+      "kind": "filter_remote",
+      "label": "Facebook",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Facebook/Facebook.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 166,
+      "kind": "filter_remote",
+      "label": "X",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Twitter/Twitter.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 167,
+      "kind": "filter_remote",
+      "label": "YouTube",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/YouTube/YouTube.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 168,
+      "kind": "filter_remote",
+      "label": "Google",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Google/Google.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 169,
+      "kind": "filter_remote",
+      "label": "Telegram",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Telegram/Telegram.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 170,
+      "kind": "filter_remote",
+      "label": "Apple",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 171,
+      "kind": "filter_remote",
+      "label": "ChinaMax",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/ChinaMax/ChinaMax.list",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 181,
+      "kind": "rewrite_remote",
+      "label": "InsAV",
+      "url": "https://ddgksf2013.top/rewrite/InsAV.WebVip.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 182,
+      "kind": "rewrite_remote",
+      "label": "移动",
+      "url": "https://ddgksf2013.top/rewrite/ChinaMobileAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 183,
+      "kind": "rewrite_remote",
+      "label": "script脚本，tf管理",
+      "url": "https://raw.githubusercontent.com/ScriptingApp/Community-Scripts/refs/heads/main/module/TestFlight-Relay.sgmodule",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 184,
+      "kind": "rewrite_remote",
+      "label": "喜马拉雅",
+      "url": "https://raw.githubusercontent.com/WeiGiegie/666/main/ximalaya.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 185,
+      "kind": "rewrite_remote",
+      "label": "网易云去广告",
+      "url": "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.quanx.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 404,
+      "role": "unavailable-do-not-mirror"
+    },
+    {
+      "source_line": 186,
+      "kind": "rewrite_remote",
+      "label": "转转去广",
+      "url": "https://ddgksf2013.top/rewrite/ZhuanZhuanAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 187,
+      "kind": "rewrite_remote",
+      "label": "Emby会员解锁@renzhipeng",
+      "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/EmbyPlugin.conf",
+      "enabled_in_export": false,
+      "checked_http_status": 200,
+      "role": "disabled-reference-only"
+    },
+    {
+      "source_line": 188,
+      "kind": "rewrite_remote",
+      "label": "天气",
+      "url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 189,
+      "kind": "rewrite_remote",
+      "label": "芒果vip",
+      "url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mgtv_vip.snippet",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 190,
+      "kind": "rewrite_remote",
+      "label": "去广告合集",
+      "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet#out=gotokeep+keepcdn&outhn=gotokeep+keepcdn",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 191,
+      "kind": "rewrite_remote",
+      "label": "微博去广",
+      "url": "https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/rewrite/weibo.snippet",
+      "enabled_in_export": false,
+      "checked_http_status": 404,
+      "role": "unavailable-do-not-mirror"
+    },
+    {
+      "source_line": 192,
+      "kind": "rewrite_remote",
+      "label": "百度网盘",
+      "url": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/bdcloud.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 193,
+      "kind": "rewrite_remote",
+      "label": "微信小程序去广告@ddgksf2013",
+      "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/Applet.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 194,
+      "kind": "rewrite_remote",
+      "label": "Keep去广告@ddgksf2013",
+      "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/KeepAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 195,
+      "kind": "rewrite_remote",
+      "label": "BuyiTunes会员解锁@ddgksf2013",
+      "url": "https://ddgksf2013.top/scripts/buyitunes.vip.js",
+      "enabled_in_export": false,
+      "checked_http_status": 200,
+      "role": "disabled-reference-only"
+    },
+    {
+      "source_line": 197,
+      "kind": "rewrite_remote",
+      "label": "滴滴",
+      "url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Didichuxing.snippet",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 198,
+      "kind": "rewrite_remote",
+      "label": "糖心",
+      "url": "https://txscript.pages.dev/tx/tx.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 199,
+      "kind": "rewrite_remote",
+      "label": "剪影会员",
+      "url": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/iTunes.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 200,
+      "kind": "rewrite_remote",
+      "label": "alisttool会员解锁",
+      "url": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 201,
+      "kind": "rewrite_remote",
+      "label": "App广告拦截",
+      "url": "https://raw.githubusercontent.com/chxm1023/Advertising/main/AppAd.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 202,
+      "kind": "rewrite_remote",
+      "label": "让我喵喵会员",
+      "url": "https://raw.githubusercontent.com/Yu9191/Rewrite/main/rwmm.js",
+      "enabled_in_export": true,
+      "checked_http_status": 404,
+      "role": "unavailable-do-not-mirror"
+    },
+    {
+      "source_line": 203,
+      "kind": "rewrite_remote",
+      "label": "baby解锁",
+      "url": "https://reven.jsforbaby.workers.dev/reven/reven.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 204,
+      "kind": "rewrite_remote",
+      "label": "Pornhub网页去广告@ddgksf2013",
+      "url": "https://ddgksf2013.top/scripts/pornhub.ads.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 205,
+      "kind": "rewrite_remote",
+      "label": "Goodbility会员解锁@ddgksf2013",
+      "url": "https://ddgksf2013.top/scripts/goodbility.vip.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 206,
+      "kind": "rewrite_remote",
+      "label": "BoxJs",
+      "url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 207,
+      "kind": "rewrite_remote",
+      "label": "简讯会员",
+      "url": "https://yfamilys.com/rewrite/jianxun.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 208,
+      "kind": "rewrite_remote",
+      "label": "Vis会员解锁@ddgksf2013",
+      "url": "https://ddgksf2013.top/scripts/vis.vip.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 209,
+      "kind": "rewrite_remote",
+      "label": "知乎去广告@ddgksf2013",
+      "url": "https://ddgksf2013.top/scripts/zhihu.ads.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 210,
+      "kind": "rewrite_remote",
+      "label": "YouTube去广告",
+      "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 211,
+      "kind": "rewrite_remote",
+      "label": "闲鱼去广告@ddgksf2013",
+      "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/GoofishAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 212,
+      "kind": "rewrite_remote",
+      "label": "高德地图去广告@ddgksf2013",
+      "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/AmapAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 213,
+      "kind": "rewrite_remote",
+      "label": "墨鱼去开屏2.0去广告@ddgksf2013",
+      "url": "https://ddgksf2013.top/rewrite/StartUpAds.conf",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 214,
+      "kind": "rewrite_remote",
+      "label": "SubStore功能增强@Peng-YM",
+      "url": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/QX.snippet",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    },
+    {
+      "source_line": 605,
+      "kind": "task_local",
+      "label": "block_check",
+      "url": "https://gist.githubusercontent.com/RavelloH/383354955aa3800e1d7e98666e11e16f/raw/block_check.js",
+      "enabled_in_export": true,
+      "checked_http_status": 200,
+      "role": "upstream-reference-only"
+    }
+  ]
+}

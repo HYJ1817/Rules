@@ -1,0 +1,77 @@
+# Rules / Quantumult X / media-extra.list
+# 来源：2026-12-16 导出的个人 filter_local；此文件不包含完整配置。
+# 最后静态核对：2026-12-16；未宣称真机导入通过。
+# 分段内保留原相对顺序；规则类型、宽关键词范围未经擅自收窄。
+# 本文件媒体统一 Emby，已覆盖的站点复用 fw-modules/emby.list。
+
+# === 01 站点与 CDN 增量 ===
+# 原配置 L342；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, missav, Emby
+
+# === 02 域名轮换与宽关键词 ===
+# 原配置 L379；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, mfpt8g, Emby
+# 原配置 L380；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, hkq57tt, Emby
+# 原配置 L381；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, 2u7qzt7, Emby
+# 原配置 L382；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, s7n7ue8, Emby
+# 原配置 L383；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, upmf83, Emby
+# 原配置 L401；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, fs1.app, Emby
+
+# === 03 PikPak 与迅雷 ===
+# 原配置 L410；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, pikpak, Emby
+# 原配置 L446
+host-suffix, pikpak.me, Emby
+# 原配置 L447
+host-suffix, mypikpak.com, Emby
+# 原配置 L448
+host-suffix, pikpakdrive.com, Emby
+# 原配置 L456
+host-suffix, xunlei.com, Emby
+# 原配置 L457
+host-suffix, xunlei.net, Emby
+# 原配置 L458
+host-suffix, sandai.net, Emby
+# 原配置 L459
+host-suffix, thunderurl.com, Emby
+# 原配置 L460
+host-suffix, onethingpcs.com, Emby
+# 原配置 L463；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, xunlei, Emby
+
+# === 04 其他媒体与 CDN ===
+# 原配置 L422
+host-suffix, hanime1.me, Emby
+# 原配置 L423
+host-suffix, hanime1.com, Emby
+# 原配置 L424
+host-suffix, hembed.com, Emby
+# 原配置 L426
+host-suffix, sb-cd.com, Emby
+# 原配置 L427
+host-suffix, sacdnssedge.com, Emby
+# 原配置 L428
+host-suffix, growcdnssedge.com, Emby
+# 原配置 L437
+host-suffix, rou.video, Emby
+# 原配置 L438
+host-suffix, rn205.xyz, Emby
+# 原配置 L439
+host-suffix, rn229.xyz, Emby
+# 原配置 L440
+host-suffix, rn240.xyz, Emby
+# 原配置 L441
+host-suffix, rn245.xyz, Emby
+# 原配置 L464
+host-suffix, yphcdn.com, Emby
+# 原配置 L465
+host-suffix, phprcdn.com, Emby
+# 原配置 L466
+host-suffix, phncdn.com, Emby
+# 原配置 L468
+host-suffix, pornhub.com, Emby

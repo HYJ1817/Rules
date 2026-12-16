@@ -1,0 +1,22 @@
+# Rules / keep-personal.snippet
+# Keep 个人精简与去广告；使用前处理 KeepAds 重叠，不与其他 Keep 来源无序叠加。
+# 来源：2026-12-16 个人 rewrite_local；正则、处理动作和脚本逻辑保持原样。
+# hostname 与脚本依赖一起管理；这不是完整 QX 配置。
+hostname = kad.gotokeep.com, api.gotokeep.com, static1.keepcdn.com
+
+# 原配置 L563
+^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad url reject-dict
+# 原配置 L564
+^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad\/preload url reject-dict
+# 原配置 L565
+^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload url reject-dict
+# 原配置 L566
+^https?:\/\/static1\.keepcdn\.com\/ark_optimus\/20\d{2}\/.* url reject-img
+# 原配置 L567
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide url reject-dict
+# 原配置 L568
+^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp url reject-dict
+# 原配置 L569
+^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my url jsonjq-response-body 'del(.data.memberInfo,.data.primeInfo,.data.primeCard,.data.vipInfo,.data.userMemberInfo) | .data.groupTags |= map(select(.tags | all(.name != "订单与钱包" and .name != "我的团队" and .name != "帮助中心" and .name != "会员中心" and .name != "我的会员")))'
+# 原配置 L570
+^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic url jsonjq-response-body '.data.coursePageConfigs.courseTabs |= map(select(.name != "直播" and .name != "会员")) | .data.bottomBarControl.tabs |= map(select(.name != "商城" and .name != "课程" and .name != "今日"))'

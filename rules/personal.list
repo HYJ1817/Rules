@@ -1,0 +1,85 @@
+# Rules / Quantumult X / personal.list
+# 来源：2026-12-16 导出的个人 filter_local；此文件不包含完整配置。
+# 最后静态核对：2026-12-16；未宣称真机导入通过。
+# 分段内保留原相对顺序；规则类型、宽关键词范围未经擅自收窄。
+# personal.list 为混合策略文件，引用时不要添加统一 force-policy。
+
+# === 01 AI、Grok 与 X ===
+# 原配置 L336
+host-suffix, cue.im, AI
+# 原配置 L340
+host-suffix, hark.com, AI
+# 原配置 L489
+host-suffix, grok.com, AI
+# 原配置 L490
+host-suffix, x.ai, AI
+# 原配置 L495
+host-suffix, grok.x.com, AI
+# 原配置 L496
+host-suffix, x.com, X/Facebook
+
+# === 02 金融与 TED ===
+# 原配置 L412
+host-suffix, binance.com, proxy
+# 原配置 L413
+host-suffix, binance.info, proxy
+# 原配置 L414
+host-suffix, bnbstatic.com, proxy
+# 原配置 L415
+host-suffix, binance.vision, proxy
+# 原配置 L416
+host-suffix, binance.org, proxy
+# 原配置 L417；宽关键词，存在误匹配可能，范围暂保留。
+host-keyword, binance, proxy
+# 原配置 L429
+host, pu.tedcdn.com, proxy
+# 原配置 L430
+host-suffix, hls.ted.com, proxy
+# 原配置 L431
+host-suffix, py.tedcdn.com, proxy
+# 原配置 L432
+host-suffix, pe.tedcdn.com, proxy
+# 原配置 L433
+host-suffix, pi.tedcdn.com, proxy
+
+# === 03 Tailscale ===
+# 原配置 L395
+ip-cidr, 100.64.0.0/10, direct
+# 原配置 L396
+host-suffix, tailscale.com, direct
+# 原配置 L397
+host-suffix, tailscale.io, direct
+# 原配置 L398
+host-suffix, ts.net, direct
+
+# === 04 广告屏蔽 ===
+# 原配置 L442
+host-suffix, twinrdengine.com, reject
+# 原配置 L443
+host-suffix, rdxgo.click, reject
+# 原配置 L469
+host, cdn-ad.wtzw.com, reject
+# 原配置 L470
+host, cdn-new-ad.wtzw.com, reject
+# 原配置 L471
+host-suffix, gdt.qq.com, reject
+# 原配置 L473
+host, hc-ssp.sm.cn, reject
+# 原配置 L474
+host, httpdns.calorietech.com, reject
+# 原配置 L497
+host-suffix, 66mobi.com, reject
+# 原配置 L498
+host-suffix, anythinktech.com, reject
+# 原配置 L499
+host-suffix, tfogc.com, reject
+
+# === 05 直连与其他补丁 ===
+# 原配置 L337
+host-suffix, agentrouter.org, proxy
+# 原配置 L477
+host, api.ip.sb, direct
+# 原配置 L480
+host-suffix, aweme-lq.snssdk.com, direct
+# 原配置 L481
+host-wildcard, *.snssdk.com, direct

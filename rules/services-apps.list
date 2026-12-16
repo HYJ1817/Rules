@@ -1,0 +1,79 @@
+# Rules / Quantumult X / services-apps.list
+# 固定服务快照，按需手动复查；不自动跟随上游更新。
+# 来源：blackmatrix7/ios_rule_script；匹配类型、值与顺序保留，仅绑定现用策略。
+# Modifications (2026-12-16): grouped, policy bound, type lowercased, spacing normalized.
+# Source commit: 0b6897dc17e0c513d25449c935a9694818e32f0c
+# Attribution and license: ../licenses/blackmatrix7-GPL-2.0.txt
+# 混合策略文件，不添加统一 force-policy；不要随意跨组合并或调整顺序。
+
+# === TikTok -> TikTok ===
+# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/TikTok/TikTok.list
+host, lf16-effectcdn.byteeffecttos-g.com, TikTok
+host, lf16-pkgcdn.pitaya-clientai.com, TikTok
+host, p16-tiktokcdn-com.akamaized.net, TikTok
+host, trae-api-sg.mchost.guru, TikTok
+host-suffix, bytedapm.com, TikTok
+host-suffix, bytegecko-i18n.com, TikTok
+host-suffix, byteintlapi.com, TikTok
+host-suffix, byteoversea.com, TikTok
+host-suffix, capcut.com, TikTok
+host-suffix, capcutapi.com, TikTok
+host-suffix, capcutapi.us, TikTok
+host-suffix, capcutstatic.com, TikTok
+host-suffix, ibytedtos.com, TikTok
+host-suffix, ibyteimg.com, TikTok
+host-suffix, ipstatp.com, TikTok
+host-suffix, isnssdk.com, TikTok
+host-suffix, marscode.com, TikTok
+host-suffix, muscdn.com, TikTok
+host-suffix, musical.ly, TikTok
+host-suffix, sgpstatp.com, TikTok
+host-suffix, snssdk.com, TikTok
+host-suffix, tik-tokapi.com, TikTok
+host-suffix, tiktok.com, TikTok
+host-suffix, tiktokcdn-us.com, TikTok
+host-suffix, tiktokcdn.com, TikTok
+host-suffix, tiktokd.net, TikTok
+host-suffix, tiktokd.org, TikTok
+host-suffix, tiktokmusic.app, TikTok
+host-suffix, tiktokv.com, TikTok
+host-suffix, tiktokv.us, TikTok
+host-suffix, trae.ai, TikTok
+host-suffix, ttwebview.com, TikTok
+host-keyword, musical.ly, TikTok
+host-keyword, tiktok, TikTok
+user-agent, TikTok*, TikTok
+
+# === GitHub -> GitHub ===
+# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/GitHub/GitHub.list
+host-suffix, atom.io, GitHub
+host-suffix, dependabot.com, GitHub
+host-suffix, ghcr.io, GitHub
+host-suffix, git.io, GitHub
+host-suffix, github-atom-io-herokuapp-com.freetls.fastly.net, GitHub
+host-suffix, github-avatars.oss-cn-hongkong.aliyuncs.com, GitHub
+host-suffix, github-cloud.s3.amazonaws.com, GitHub
+host-suffix, github.blog, GitHub
+host-suffix, github.com, GitHub
+host-suffix, github.community, GitHub
+host-suffix, github.dev, GitHub
+host-suffix, github.io, GitHub
+host-suffix, githubapp.com, GitHub
+host-suffix, githubassets.com, GitHub
+host-suffix, githubcopilot.com, GitHub
+host-suffix, githubhackathon.com, GitHub
+host-suffix, githubnext.com, GitHub
+host-suffix, githubpreview.dev, GitHub
+host-suffix, githubstatus.com, GitHub
+host-suffix, githubuniverse.com, GitHub
+host-suffix, githubusercontent.com, GitHub
+host-suffix, myoctocat.com, GitHub
+host-suffix, npm.community, GitHub
+host-suffix, npmjs.com, GitHub
+host-suffix, npmjs.org, GitHub
+host-suffix, opensource.guide, GitHub
+host-suffix, rawgit.com, GitHub
+host-suffix, rawgithub.com, GitHub
+host-suffix, repo.new, GitHub
+host-suffix, thegithubshop.com, GitHub
+host-keyword, github, GitHub

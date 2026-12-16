@@ -4,10 +4,10 @@
 
 | 等级 | 内容 | 复核触发 |
 |---|---|---|
-| 低 | Tailscale 通用域名/网段、固定的个人用途分组 | 网络结构、服务域名或个人需求改变 |
+| 低 | Tailscale 通用域名/网段、固定的个人用途分组、四组服务快照 | 网络结构、服务域名或个人需求改变；服务快照按需人工复查刷新 |
 | 中 | personal.list 中服务补丁、媒体增量、Emby 服务列表 | 新站点、域名轮换、连接异常 |
 | 高 | Keep 界面字段、云盘响应改写、功能脚本 | App 升级、接口返回结构改变、QX 执行契约变化 |
-| 上游负责 | blackmatrix7、解析器、WeatherKit、BoxJS、Sub-Store、大型去广告合集、fw-modules | 上游发布；重大变化先审差异 |
+| 上游负责 | 大型 blackmatrix7 合集、解析器、WeatherKit、BoxJS、Sub-Store、大型去广告合集、fw-modules | 上游发布；重大变化先审差异 |
 
 低维护不等于不需要检查。域名规则只表达流量去向，不保证对应服务可用。
 
@@ -18,6 +18,8 @@ personal.list：特别零散的规则合并在一处，使用注释分段。需�
 media-extra.list：只存现有模块没有完全承接的个人媒体范围。媒体统一 Emby。宽关键词可能覆盖模块之外的域名，因此不会仅凭有交集就删除。
 
 emby.list：对旧仓忠实复制，保留 25 条 DOMAIN-SUFFIX 和 2 条 DOMAIN-KEYWORD。文件无策略列，配置阶段需资源解析器和目标策略。当前仓库的用途决定为 Emby，不能从原配置的 proxy 自动继承到新方案。
+
+services-ai.list、services-apps.list、services-x.list、services-telegram.list：固定服务快照，按原逻辑顺序及实际策略列使用，不添加统一 force-policy。不要为减少引用而跨合集重排；更新与署名要求见 [services.md](services.md) 和 [licenses/README.md](../licenses/README.md)。
 
 两个重写片段一起携带 hostname。脚本地址改为本仓 Raw 链接，规则的匹配表达式、执行动作和脚本逻辑未重写。未生成一键全部安装入口，避免将尚未处理重叠的功能同时启用。
 

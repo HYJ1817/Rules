@@ -1,0 +1,129 @@
+{
+  "snapshot_date": "2026-12-16",
+  "upstream": "https://github.com/blackmatrix7/ios_rule_script",
+  "upstream_commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
+  "maintenance_mode": "fixed-snapshot; manual review only; no auto upstream sync",
+  "rule_total": 190,
+  "license_path": "licenses/blackmatrix7-GPL-2.0.txt",
+  "normalization": "rule types lowercased; whitespace normalized; source policy column replaced by mapped QX policy; values, types and order unchanged; no deduplication",
+  "sources": [
+    {
+      "name": "OpenAI",
+      "source_path": "rule/QuantumultX/OpenAI/OpenAI.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/OpenAI/OpenAI.list",
+      "snapshot_path": "sources/blackmatrix7/OpenAI.list",
+      "sha256": "6ec16f5da986a15c62e80192f5b445dcdaf88607987923120761c1388eeb243d",
+      "rule_count": 35,
+      "policy": "AI"
+    },
+    {
+      "name": "Claude",
+      "source_path": "rule/QuantumultX/Claude/Claude.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Claude/Claude.list",
+      "snapshot_path": "sources/blackmatrix7/Claude.list",
+      "sha256": "bcf41ba79464a16d8305cf1c6f18c69d023ccd33ea1b84834daaa47cc0d5dfea",
+      "rule_count": 3,
+      "policy": "AI"
+    },
+    {
+      "name": "Gemini",
+      "source_path": "rule/QuantumultX/Gemini/Gemini.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Gemini/Gemini.list",
+      "snapshot_path": "sources/blackmatrix7/Gemini.list",
+      "sha256": "9e488fd027a55ec5bfeeeda1ab4a9022364c1d47dfd140293e02835d3303980f",
+      "rule_count": 13,
+      "policy": "AI"
+    },
+    {
+      "name": "TikTok",
+      "source_path": "rule/QuantumultX/TikTok/TikTok.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/TikTok/TikTok.list",
+      "snapshot_path": "sources/blackmatrix7/TikTok.list",
+      "sha256": "b1a9cc643f72d4f105bf2eb1ba916ae7c56d34014355d97c1ff98f41006b9f75",
+      "rule_count": 35,
+      "policy": "TikTok"
+    },
+    {
+      "name": "GitHub",
+      "source_path": "rule/QuantumultX/GitHub/GitHub.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/GitHub/GitHub.list",
+      "snapshot_path": "sources/blackmatrix7/GitHub.list",
+      "sha256": "413f664aa29692e83879422ee6d35ced46dd135ebd85f67afaf554ab14391f77",
+      "rule_count": 31,
+      "policy": "GitHub"
+    },
+    {
+      "name": "Twitter",
+      "source_path": "rule/QuantumultX/Twitter/Twitter.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Twitter/Twitter.list",
+      "snapshot_path": "sources/blackmatrix7/Twitter.list",
+      "sha256": "71cc825be928852e43158d45075e036fad558d0d212c0703c192ed5651bbfcb4",
+      "rule_count": 33,
+      "policy": "X/Facebook"
+    },
+    {
+      "name": "Telegram",
+      "source_path": "rule/QuantumultX/Telegram/Telegram.list",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Telegram/Telegram.list",
+      "snapshot_path": "sources/blackmatrix7/Telegram.list",
+      "sha256": "986f8e7d587ce42c3bb472e6a2e9cffd42a413240d32c02cc363c4d6367141fe",
+      "rule_count": 40,
+      "policy": "Telegram"
+    }
+  ],
+  "groups": [
+    {
+      "path": "rules/services-ai.list",
+      "sources": [
+        "OpenAI",
+        "Claude",
+        "Gemini"
+      ],
+      "rule_count": 51,
+      "placement": "After Emby, before upstream Ai.yaml"
+    },
+    {
+      "path": "rules/services-apps.list",
+      "sources": [
+        "TikTok",
+        "GitHub"
+      ],
+      "rule_count": 66,
+      "placement": "After Ai.yaml, before Facebook"
+    },
+    {
+      "path": "rules/services-x.list",
+      "sources": [
+        "Twitter"
+      ],
+      "rule_count": 33,
+      "placement": "After Facebook, before YouTube"
+    },
+    {
+      "path": "rules/services-telegram.list",
+      "sources": [
+        "Telegram"
+      ],
+      "rule_count": 40,
+      "placement": "After Google, before Apple"
+    }
+  ],
+  "license_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+  "modification_date": "2026-12-16",
+  "notices": {
+    "root_readme": "third-party/blackmatrix7/README.md",
+    "root_readme_sha256": "22cf4c930b6341d747a5de1896367091421e64b43cc6ef4585075dd9a86e8ba7",
+    "service_readmes": {
+      "OpenAI": "third-party/blackmatrix7/QuantumultX/OpenAI.md",
+      "Claude": "third-party/blackmatrix7/QuantumultX/Claude.md",
+      "Gemini": "third-party/blackmatrix7/QuantumultX/Gemini.md",
+      "TikTok": "third-party/blackmatrix7/QuantumultX/TikTok.md",
+      "GitHub": "third-party/blackmatrix7/QuantumultX/GitHub.md",
+      "Twitter": "third-party/blackmatrix7/QuantumultX/Twitter.md",
+      "Telegram": "third-party/blackmatrix7/QuantumultX/Telegram.md"
+    },
+    "provenance": "licenses/README.md",
+    "data_sources": "third-party/blackmatrix7/data-sources/README.md",
+    "license_conflict_noted": true
+  }
+}

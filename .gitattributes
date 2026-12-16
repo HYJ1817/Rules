@@ -3,3 +3,8 @@ rules/emby.list -text
 scripts/*.js -text
 # This source script contains existing end-of-line spaces. Preserve its exact hash.
 scripts/123pan-adblock.js whitespace=-blank-at-eol
+# Pinned upstream snapshots and notices are byte-preserved; retain their whitespace.
+sources/blackmatrix7/*.list -text
+third-party/blackmatrix7/README.md whitespace=-blank-at-eol,-blank-at-eof
+third-party/blackmatrix7/QuantumultX/*.md whitespace=-blank-at-eol,-blank-at-eof
+third-party/blackmatrix7/data-sources/licenses/*.txt -text whitespace=-blank-at-eol,-blank-at-eof

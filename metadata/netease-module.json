@@ -1,6 +1,6 @@
 {
   "snippet_path": "rewrites/netease-personal.snippet",
-  "snippet_sha256": "1aae244026b6d673417ccafb9be9c32cd18bceceb6da0a1097c15f152e38a3e4",
+  "snippet_sha256": "89420d6e646e4252027c868d3451da983f488a5871e489cc030bcbb415d781b3",
   "script_path": "scripts/wyyad.js",
   "script_sha256": "a903f5c79f69e2eb82428318f454c26d311c1d77cec13a9e827d3008119c14ce",
   "license_path": "licenses/netease-Yu9191-MIT.txt",
@@ -17,13 +17,25 @@
   "script_build_time": "2026-11-25 19:00:19 (UTC+8)",
   "license": "MIT (Copyright (c) 2026 Yu9191)",
   "counts": {
-    "total_rules": 23,
-    "url_rules": 18,
+    "total_rules": 24,
+    "url_rules": 19,
     "script_response_body": 9,
     "script_echo_response": 1,
-    "reject_dict": 8,
+    "reject_dict": 9,
     "host_reject": 5,
-    "hostnames": 5
+    "hostnames": 7
   },
-  "changes": "flattened QX rewrite/config sections into a plain snippet; script URL changed from backup repo to this repository; all regexes, actions, option fragments, host rules and hostname unchanged"
+  "changes": "flattened QX rewrite/config sections into a plain snippet; script URL changed to this repository; upstream regexes/actions/options/host rules/hostname unchanged; appended one documented local supplement rule and two hostname variants",
+  "local_supplement": {
+    "date": "2026-12-17",
+    "rule": "^https?:\\/\\/(?:(?:ipv4|ipv6|interface\\d*)\\.)?music\\.163\\.com\\/(?:api|eapi|xeapi|neapi)\\/ad\\/(?:loading|prefetch|get|flow|materialconfig|commonconfig|config|monitor|sniffing|start|device) url reject-dict",
+    "reason": "cover bare/subdomain and neapi/eapi variants for startup/preload ad API; upstream only matched ipv4|interface one digit with x?e?api",
+    "hostnames_added": [
+      "ipv6.music.163.com",
+      "interface*.music.163.com"
+    ],
+    "references": [
+      "RedContritio/RedCognitio-Ads-Rule NetEase-CloudMusic.md 2026 research of ad loading/prefetch endpoints and cached splash material"
+    ]
+  }
 }

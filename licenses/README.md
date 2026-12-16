@@ -46,7 +46,8 @@
 - 上游原作者/项目：Yu9191/NeteasemusicAd；原仓库在 2026-12-16 查询为 404。
 - 本仓采用镜像维护者 githubdulong/Script 的备份提交 `38901f5d3870594c3114e1bef249b71518e1b161`，路径 `BabyBackup/NeteasemusicAd/`。
 - 许可：MIT License，Copyright (c) 2026 Yu9191，原文保存在 [netease-Yu9191-MIT.txt](netease-Yu9191-MIT.txt)。上游备份 README 原样保存在 [third-party/Yu9191/NeteasemusicAd/README.md](../third-party/Yu9191/NeteasemusicAd/README.md)，其中含有原作者的免责声明与使用提示，不再另加本仓限制。
-- 文件：`scripts/wyyad.js` 原样副本，脚本作者标注的最新构建时间为 2026-11-25 19:00:19 (UTC+8)；`rewrites/netease-personal.snippet` 由同提交的 `wyy.quanx.conf` 整理为 plain snippet，脚本引用改到本仓 Raw，规则正则、动作、参数片段、host 拒绝及 hostname 保持不变。该片段需要启用资源解析器。
+- 文件：`scripts/wyyad.js` 原样副本，脚本作者标注的最新构建时间为 2026-11-25 19:00:19 (UTC+8)；`rewrites/netease-personal.snippet` 由同提交的 `wyy.quanx.conf` 整理为 plain snippet，脚本引用改到本仓 Raw，上游规则正则、动作、参数片段和 host 拒绝保持不变。该片段需要启用资源解析器。
+- 本仓补充（2026-12-17）：为开屏/预取广告接口追加 1 条 `reject-dict`，覆盖裸域、IPv6、`interface*` 与 `neapi` 等变体，并追加 `ipv6.music.163.com`、`interface*.music.163.com` 两个 MITM 主机名。补充规则在 metadata/netease-module.json 的 `local_supplement` 中单独记录，不改写上游脚本。
 - 来源、校验值和统计见 [metadata/netease-module.json](../metadata/netease-module.json)。再分发时保留 MIT 版权与许可原文。
 
 ## 使用与再分发

@@ -19,7 +19,7 @@
 | [third-party/blackmatrix7/](third-party/blackmatrix7/) | 上游 README 与服务说明原文 | 保留转载、24 小时删除等原始声明 |
 | [rewrites/keep-personal.snippet](rewrites/keep-personal.snippet) | 8 条 Keep 个人处理及必要 hostname | 与独立 KeepAds/大合集存在重叠，配置阶段选定主来源 |
 | [rewrites/123pan-personal.snippet](rewrites/123pan-personal.snippet) | 11 条云盘响应展示与广告字段处理 | 高维护，脚本未改变逻辑，不代表服务端权益 |
-| [rewrites/netease-personal.snippet](rewrites/netease-personal.snippet) | 网易云音乐去广告：18 条 URL 规则、5 条 host 拒绝及 5 个 hostname | 来自 Yu9191 的新版 MIT 备份；脚本引用本仓 `scripts/wyyad.js`，引用需资源解析器 |
+| [rewrites/netease-personal.snippet](rewrites/netease-personal.snippet) | 网易云音乐去广告：上游 18 条 URL 规则加 1 条开屏补充、5 条 host 拒绝及 7 个 hostname | 来自 Yu9191 的新版 MIT 备份；脚本引用本仓 `scripts/wyyad.js`，引用需资源解析器 |
 | [scripts/](scripts/) | 两个云盘脚本原样副本及网易云脚本 `wyyad.js` | SHA256 记录于 metadata/local-assets.json 与 metadata/netease-module.json |
 | [metadata/](metadata/) | 逐条分流处置、来源、校验值及上游清单 | 不包含完整原配置或私密端点值 |
 | [docs/maintenance.md](docs/maintenance.md) | 维护等级、上游职责及升级注意事项 | 按实际变化更新 |
@@ -42,7 +42,7 @@
 
 七项 blackmatrix7 服务列表已按固定提交 `0b6897dc17e0c513d25449c935a9694818e32f0c` 保存，合并为四组，共 190 条；不删减、不收窄匹配值，不跨合集调整先后。上游采用 GPL-2.0，但 README 另有“仅供学习研究”“24 小时内删除”等声明，可能与该许可冲突。本仓按用户选择附完整许可、上游声明、修改说明和数据来源记录后发布，不声称冲突已解决。详见 [licenses/README.md](licenses/README.md)、[sources.md](sources.md) 与 [docs/services.md](docs/services.md)。
 
-网易云音乐去广告模块取自 Yu9191/NeteasemusicAd 的新版备份 `githubdulong/Script`，固定提交 `38901f5d3870594c3114e1bef249b71518e1b161`，MIT 许可，Copyright (c) 2026 Yu9191。脚本 `scripts/wyyad.js` 原样复制；配置整理为 `rewrites/netease-personal.snippet` 并把脚本链接改为本仓 Raw。许可、上游说明与校验值见 [licenses/README.md](licenses/README.md) 和 [metadata/netease-module.json](metadata/netease-module.json)。
+网易云音乐去广告模块取自 Yu9191/NeteasemusicAd 的新版备份 `githubdulong/Script`，固定提交 `38901f5d3870594c3114e1bef249b71518e1b161`，MIT 许可，Copyright (c) 2026 Yu9191。脚本 `scripts/wyyad.js` 原样复制；配置整理为 `rewrites/netease-personal.snippet` 并把脚本链接改为本仓 Raw，2026-12-17 追加一条开屏/预取接口变体补充。许可、上游说明与校验值见 [licenses/README.md](licenses/README.md) 和 [metadata/netease-module.json](metadata/netease-module.json)。
 
 ## 可引用资源
 

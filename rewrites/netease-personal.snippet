@@ -1,10 +1,10 @@
 # Rules / Quantumult X / netease-personal.snippet
-# 网易云音乐去广告；来源：Yu9191/NeteasemusicAd 的新版维护备份。
+# 网易云音乐去广告；上游部分来自 Yu9191/NeteasemusicAd 的新版维护备份，补充规则标注在下。
 # 快照：githubdulong/Script，提交 38901f5d3870594c3114e1bef249b71518e1b161
-# 脚本改为本仓 scripts/wyyad.js；正则、动作、参数、主机名与上游一致。
+# 上游 18 条 URL 规则、5 条 host 拒绝、5 个 hostname；脚本改为本仓 scripts/wyyad.js，正则/动作/参数未改。
 # MIT 许可与上游声明：../licenses/netease-Yu9191-MIT.txt、../third-party/Yu9191/NeteasemusicAd/README.md
-# 含 18 条 URL 规则、5 条 host 拒绝、5 个 MITM hostname；引用时启用资源解析器。
-hostname = music.163.com, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com
+# 尾部补充开屏/预取 API 变体；引用时启用资源解析器。
+hostname = music.163.com, ipv4.music.163.com, ipv6.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, interface*.music.163.com
 
 ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get|v1\/user\/info|resource\/comments\/reply\/preload|comment\/feed\/inserted\/resources\/combined) url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/wyyad.js
 ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup\/query url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/wyyad.js
@@ -24,6 +24,9 @@ hostname = music.163.com, ipv4.music.163.com, interface.music.163.com, interface
 ^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) url reject-dict
 ^https?:\/\/interface\d?\.music\.163.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) url reject-dict
 ^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig) url reject-dict
+
+# 本仓补充（2026-12-17）：开屏/预取广告 API 的 neapi、裸域、IPv6 与 interface 变体。
+^https?:\/\/(?:(?:ipv4|ipv6|interface\d*)\.)?music\.163\.com\/(?:api|eapi|xeapi|neapi)\/ad\/(?:loading|prefetch|get|flow|materialconfig|commonconfig|config|monitor|sniffing|start|device) url reject-dict
 
 host, iadmusicmat.music.126.net, reject
 host, iadmat.nosdn.127.net, reject

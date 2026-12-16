@@ -1,0 +1,8 @@
+# Rules / ac-token.snippet
+# 只捕获本机请求头到 prefs，不含 token 值；prefs 和日志不得上传。
+# 来源：2026-12-16 个人 rewrite_local；正则、处理动作和脚本逻辑保持原样。
+# hostname 与脚本依赖一起管理；这不是完整 QX 配置。
+hostname = gxkt.juhaolian.cn
+
+# 原配置 L571
+^https://gxkt\.juhaolian\.cn/api/device/(command|state) url script-request-header https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/ac-token.js

@@ -1,0 +1,28 @@
+# Rules / 123pan-personal.snippet
+# 本地响应展示和字段清理；不代表服务端权益，不默认与其他云盘改写叠加。
+# 来源：2026-12-16 个人 rewrite_local；正则、处理动作和脚本逻辑保持原样。
+# hostname 与脚本依赖一起管理；这不是完整 QX 配置。
+hostname = api.123278.com, *.123pan.com, *.123pan.cn
+
+# 原配置 L550
+^https?:\/\/api\.123278\.com\/api\/user\/info url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L551
+^https?:\/\/api\.123278\.com\/api\/vip\/buy_list url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L552
+^https?:\/\/api\.123278\.com\/api\/user\/benefit url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L553
+^https?:\/\/api\.123278\.com\/user\/report\/info url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L554
+^https?:\/\/api\.123278\.com\/api\/video\/play\/info url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L555
+^https?:\/\/api\.123278\.com\/.*\/download url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L556
+^https?:\/\/api\.123278\.com\/transfer\/metrics\/whether\/report url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L557
+^https?:\/\/api\.123278\.com\/api\/metrics\/up url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L558
+^https?:\/\/api\.123278\.com\/api\/video\/metrics url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-qx-enhanced.js
+# 原配置 L560
+^https?:\/\/[^\/]*\.123pan\.(com|cn)\/api\/(ad\/|advert|getAd|getAD|banner|splash|popup|floatad|promotion|adv) url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-adblock.js
+# 原配置 L561
+^https?:\/\/[^\/]*\.123pan\.(com|cn)\/.+\/(advert|promotion|adconfig) url script-response-body https://raw.githubusercontent.com/HYJ1817/Rules/main/scripts/123pan-adblock.js

@@ -1,0 +1,83 @@
+{
+  "scripts": [
+    {
+      "path": "scripts/123pan-adblock.js",
+      "source_kind": "user-local-script",
+      "sha256": "93e83740ea4bd1e05f4fe37d5052765bee8e57d2ecf71a3d41946290ba4df956",
+      "behavior_changes": false
+    },
+    {
+      "path": "scripts/123pan-qx-enhanced.js",
+      "source_kind": "user-local-script",
+      "sha256": "0577c087609c4cdf9ac06356755b46af427eed2fdf4b32247937276102817025",
+      "behavior_changes": false
+    },
+    {
+      "path": "scripts/ac-token.js",
+      "source_kind": "user-local-script",
+      "sha256": "02a736697b18e334120e62ab0d1dbcb7d9fb2b4f07cf0db89a4140185a6e55f4",
+      "behavior_changes": false
+    }
+  ],
+  "rewrites": [
+    {
+      "path": "rewrites/keep-personal.snippet",
+      "source_lines": [
+        563,
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570
+      ],
+      "script_reference_changes": "local filename → repository raw URL; regex/action unchanged",
+      "hostname": [
+        "kad.gotokeep.com",
+        "api.gotokeep.com",
+        "static1.keepcdn.com"
+      ]
+    },
+    {
+      "path": "rewrites/123pan-personal.snippet",
+      "source_lines": [
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        560,
+        561
+      ],
+      "script_reference_changes": "local filename → repository raw URL; regex/action unchanged",
+      "hostname": [
+        "api.123278.com",
+        "*.123pan.com",
+        "*.123pan.cn"
+      ]
+    },
+    {
+      "path": "rewrites/ac-token.snippet",
+      "source_lines": [
+        571
+      ],
+      "script_reference_changes": "local filename → repository raw URL; regex/action unchanged",
+      "hostname": [
+        "gxkt.juhaolian.cn"
+      ]
+    }
+  ],
+  "emby_copy": {
+    "source_repository": "HYJ1817/Emby-",
+    "source_commit": "3d8a032624618a8723d1c68b9d725d1582645a49",
+    "source_path": "emby.list",
+    "target_path": "rules/emby.list",
+    "sha256": "556cc760185500056060d60fe9323105b9af8c9e533d2432f496c20cb1e315b4",
+    "byte_identical": true
+  }
+}

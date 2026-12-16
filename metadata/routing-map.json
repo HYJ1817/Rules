@@ -1,0 +1,954 @@
+{
+  "source_date": "2026-12-16",
+  "complete_config_included": false,
+  "decisions": {
+    "private_endpoints": "local-only",
+    "media": "Emby",
+    "finance_and_ted": "proxy",
+    "ai_grok": "AI",
+    "x": "X/Facebook",
+    "old_repo_copied_files": [
+      "emby.list"
+    ]
+  },
+  "rules": [
+    {
+      "line": 334,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 335,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 336,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "cue.im",
+      "policy": "AI",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 337,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "agentrouter.org",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 338,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 340,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "hark.com",
+      "policy": "AI",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 341,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 342,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "missav",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 343,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 345,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 346,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 347,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 348,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 349,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 351,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 352,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 353,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 354,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 355,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 357,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 358,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 360,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 361,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 364,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 365,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 366,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 367,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 370,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 371,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 374,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 375,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 378,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 379,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "mfpt8g",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 380,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "hkq57tt",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 381,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "2u7qzt7",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 382,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "s7n7ue8",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 383,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "upmf83",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 385,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 386,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 387,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 388,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 389,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 390,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 391,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 392,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 394,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 395,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "ip-cidr",
+      "value": "100.64.0.0/10",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 396,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "tailscale.com",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 397,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "tailscale.io",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 398,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "ts.net",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 401,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "fs1.app",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 402,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 403,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 404,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 405,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 406,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 407,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 408,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 409,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 410,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "pikpak",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 411,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 412,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "binance.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 GitHub → proxy"
+    },
+    {
+      "line": 413,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "binance.info",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 GitHub → proxy"
+    },
+    {
+      "line": 414,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "bnbstatic.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 GitHub → proxy"
+    },
+    {
+      "line": 415,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "binance.vision",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 GitHub → proxy"
+    },
+    {
+      "line": 416,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "binance.org",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 GitHub → proxy"
+    },
+    {
+      "line": 417,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-keyword",
+      "value": "binance",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 GitHub → proxy"
+    },
+    {
+      "line": 418,
+      "action": "reuse-emby",
+      "reason": "由原样迁移的 rules/emby.list 覆盖；后续配置按媒体用途绑定 Emby"
+    },
+    {
+      "line": 419,
+      "action": "reuse-emby",
+      "reason": "由原样迁移的 rules/emby.list 覆盖；后续配置按媒体用途绑定 Emby"
+    },
+    {
+      "line": 420,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 422,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "hanime1.me",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 423,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "hanime1.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 424,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "hembed.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 425,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L424 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 426,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "sb-cd.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 427,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "sacdnssedge.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 428,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "growcdnssedge.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 429,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host",
+      "value": "pu.tedcdn.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 Telegram → proxy"
+    },
+    {
+      "line": 430,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "hls.ted.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 Telegram → proxy"
+    },
+    {
+      "line": 431,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "py.tedcdn.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 Telegram → proxy"
+    },
+    {
+      "line": 432,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "pe.tedcdn.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 Telegram → proxy"
+    },
+    {
+      "line": 433,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "pi.tedcdn.com",
+      "policy": "proxy",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 Telegram → proxy"
+    },
+    {
+      "line": 435,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 437,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "rou.video",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 438,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "rn205.xyz",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 439,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "rn229.xyz",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 440,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "rn240.xyz",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 441,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "rn245.xyz",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 442,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "twinrdengine.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 443,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "rdxgo.click",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 446,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "pikpak.me",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 447,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "mypikpak.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 448,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "pikpakdrive.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 456,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "xunlei.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 457,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "xunlei.net",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 458,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "sandai.net",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 459,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "thunderurl.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 460,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "onethingpcs.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 463,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-keyword",
+      "value": "xunlei",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 464,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "yphcdn.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 465,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "phprcdn.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组；策略 YouTube → Emby"
+    },
+    {
+      "line": 466,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "phncdn.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 467,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L466 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 468,
+      "action": "published",
+      "path": "rules/media-extra.list",
+      "rule_type": "host-suffix",
+      "value": "pornhub.com",
+      "policy": "Emby",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 469,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host",
+      "value": "cdn-ad.wtzw.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 470,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host",
+      "value": "cdn-new-ad.wtzw.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 471,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "gdt.qq.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 473,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host",
+      "value": "hc-ssp.sm.cn",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 474,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host",
+      "value": "httpdns.calorietech.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 475,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 476,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 477,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host",
+      "value": "api.ip.sb",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 478,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 479,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L480 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 480,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "aweme-lq.snssdk.com",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 481,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-wildcard",
+      "value": "*.snssdk.com",
+      "policy": "direct",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 482,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 483,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 484,
+      "action": "reuse-fw-modules",
+      "reason": "模块已覆盖，用户确认统一媒体为 Emby 后复用模块"
+    },
+    {
+      "line": 485,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 486,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 487,
+      "action": "local-only",
+      "reason": "个人基础设施或归属不清的服务端点，不向公共仓库发布"
+    },
+    {
+      "line": 489,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "grok.com",
+      "policy": "AI",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 490,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "x.ai",
+      "policy": "AI",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 491,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L490 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 492,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L490 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 493,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L490 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 494,
+      "action": "same-policy-covered",
+      "reason": "同策略父域规则 L490 已覆盖；关键词宽规则不在此清理范围"
+    },
+    {
+      "line": 495,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "grok.x.com",
+      "policy": "AI",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 496,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "x.com",
+      "policy": "X/Facebook",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 497,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "66mobi.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 498,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "anythinktech.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 499,
+      "action": "published",
+      "path": "rules/personal.list",
+      "rule_type": "host-suffix",
+      "value": "tfogc.com",
+      "policy": "reject",
+      "reason": "保持原作用范围，按已确认的用途归组"
+    },
+    {
+      "line": 521,
+      "action": "local-only",
+      "reason": "final 留主配置，不发布完整配置"
+    }
+  ]
+}

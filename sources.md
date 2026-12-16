@@ -7,6 +7,7 @@
 3. `rules/emby.list` 从 HYJ1817/Emby- 的提交 `3d8a032624618a8723d1c68b9d725d1582645a49` 复制，1151 字节，SHA256 为 `556cc760185500056060d60fe9323105b9af8c9e533d2432f496c20cb1e315b4`。保留原注释、停用行、拼写与格式。
 4. 不迁移旧仓的 Claude、grok 文件，不删除旧仓历史。
 5. `rules/services-*.list` 是 blackmatrix7 七项服务的固定快照，上游和修改见下节。
+6. `rewrites/netease-personal.snippet` 与 `scripts/wyyad.js` 取自 Yu9191/NeteasemusicAd 的新版备份 `githubdulong/Script` 提交 `38901f5d3870594c3114e1bef249b71518e1b161`，MIT 许可。脚本逐字节保留；片段把脚本链接改到本仓 Raw，规则、动作、参数与主机名保持一致。原项目仓库当前 404，详细来源与许可见 `metadata/netease-module.json`、`licenses/README.md`。
 
 ## 服务快照来源
 
@@ -43,6 +44,7 @@
 ## 后续更新规则
 
 - 每个上游保留唯一主要维护来源，避免同一脚本多仓漂移。
+- 网易云模块是固定快照，脚本和规则都不自动跟随上游；如上游备份继续更新，需人工核对差异、许可并同步更新本仓。
 - URL 入口位于自己的仓库，不代表二级 JS 依赖也已经自托管。
 - 任何同步先检查最终 URL、状态码、格式及内容差异，不把 HTTP 200 的 HTML 首页当配置。
 - 混合策略文件不要统一 force-policy；原始两列列表需显式转换并绑定策略。

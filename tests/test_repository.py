@@ -47,6 +47,7 @@ class RepositoryChecks(unittest.TestCase):
  def test_emby_byte_identical_and_legacy_format(self):
   meta=load('metadata/local-assets.json')['emby_copy'];data=(ROOT/meta['target_path']).read_bytes()
   self.assertEqual(len(data),1151);self.assertEqual(hashlib.sha256(data).hexdigest(),meta['sha256'])
+  self.assertEqual(hashlib.sha256(data).hexdigest(),'556cc760185500056060d60fe9323105b9af8c9e533d2432f496c20cb1e315b4')
   lines=active(meta['target_path']);self.assertEqual(len(lines),27)
   for n,s in lines:
    c=s.split(',');self.assertEqual(len(c),2);self.assertIn(c[0],{'DOMAIN-SUFFIX','DOMAIN-KEYWORD'})
@@ -77,6 +78,20 @@ class RepositoryChecks(unittest.TestCase):
     self.assertIsNone(re.search(r'(?m)^\s*'+re.escape(section)+r'\s*$',text),str(p.relative_to(ROOT)))
    patterns=[r'(?im)^\s*(?:p12|passphrase)\s*=\s*\S+',r'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----',r'gh[pousr]_[A-Za-z0-9]{30,}',r'eyJ[A-Za-z0-9_-]{12,}\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{12,}']
    for pattern in patterns:self.assertIsNone(re.search(pattern,text),str(p.relative_to(ROOT)))
+ def test_all_category_policies(self):
+  rows={r['line']:r for r in load('metadata/routing-map.json')['rules']}
+  for n in list(range(412,418))+list(range(429,434)):
+   self.assertEqual(rows[n]['policy'],'proxy')
+  for n in (336,340,489,490,495):self.assertEqual(rows[n]['policy'],'AI')
+  self.assertEqual(rows[496]['policy'],'X/Facebook')
+ def test_delegation_and_keyword_scope(self):
+  rows={r['line']:r for r in load('metadata/routing-map.json')['rules']}
+  delegated={343,345,346,347,348,351,352,353,354,355,357,358,360,361,364,365,366,367,370,371,374,375,378,385,386,387,388,389,390,391,392,394,406,407,409,484}
+  self.assertEqual({n for n,r in rows.items() if r['action']=='reuse-fw-modules'},delegated)
+  keywords={342:'missav',379:'mfpt8g',380:'hkq57tt',381:'2u7qzt7',382:'s7n7ue8',383:'upmf83',401:'fs1.app',410:'pikpak',417:'binance',463:'xunlei'}
+  for n,value in keywords.items():
+   self.assertEqual(rows[n]['action'],'published');self.assertEqual(rows[n]['rule_type'],'host-keyword');self.assertEqual(rows[n]['value'],value)
+  for n in (402,404):self.assertEqual(rows[n]['action'],'local-only')
  def test_inventory_has_no_private_subscription(self):
   data=load('metadata/upstreams.json');self.assertTrue(data['no_third_party_script_mirroring'])
   for r in data['resources']:

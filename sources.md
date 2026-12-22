@@ -14,7 +14,8 @@
 - 上游：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，固定提交 `0b6897dc17e0c513d25449c935a9694818e32f0c`。
 - 原文件：`rule/QuantumultX/` 下 OpenAI、Claude、Gemini、TikTok、GitHub、Twitter、Telegram 七个 `<服务>/<服务>.list`。
 - 本仓原样副本：`sources/blackmatrix7/`；校验值与各文件地址在 `metadata/service-snapshots.json`。
-- 修改：相邻服务分组为四份列表，类型字母小写，逗号后统一空格，第三列占位策略按用途替换为实际 QX 策略；匹配值、类型、动作语义与顺序不改，不去重。
+- 修改：相邻服务最初分组为四份列表；2026-12-23 将 TikTok/GitHub 拆为独立文件，现有 AI、TikTok、GitHub、X、Telegram 五组主输出，190 条。类型字母小写，逗号后统一空格，第三列占位策略按用途替换为实际 QX 策略；匹配值、类型、动作语义与顺序不改，不去重。本次拆分未更新上游提交或 sources 字节。
+- 兼容：`rules/services-apps.list` 仅从 TikTok、GitHub 两个主输出自动合并生成，66 条，不另记为新增规则来源；`metadata/service-snapshots.json` 的 `compatibility_groups` 只引用主输出路径。旧入口不加统一 force-policy，新配置分别引用 `services-tiktok.list`、`services-github.list`。
 - 维护：固定快照，手动复查更新，不自动跟随上游。
 
 许可及声明：

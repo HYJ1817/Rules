@@ -83,13 +83,20 @@
       "placement": "After Emby, before upstream Ai.yaml"
     },
     {
-      "path": "rules/services-apps.list",
+      "path": "rules/services-tiktok.list",
       "sources": [
-        "TikTok",
+        "TikTok"
+      ],
+      "rule_count": 35,
+      "placement": "After Ai.yaml, before services-github.list"
+    },
+    {
+      "path": "rules/services-github.list",
+      "sources": [
         "GitHub"
       ],
-      "rule_count": 66,
-      "placement": "After Ai.yaml, before Facebook"
+      "rule_count": 31,
+      "placement": "After services-tiktok.list, before Facebook"
     },
     {
       "path": "rules/services-x.list",
@@ -108,8 +115,20 @@
       "placement": "After Google, before Apple"
     }
   ],
+  "compatibility_groups": [
+    {
+      "path": "rules/services-apps.list",
+      "includes": [
+        "rules/services-tiktok.list",
+        "rules/services-github.list"
+      ],
+      "rule_count": 66,
+      "legacy_active_rules_sha256": "997b46807819c68dc06e24b6162b2d59b9b36b8705f595b4b941756f8b5785a3",
+      "usage": "Compatibility only; generated from canonical groups; do not add force-policy or enable alongside included groups"
+    }
+  ],
   "license_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
-  "modification_date": "2026-12-16",
+  "modification_date": "2026-12-23",
   "notices": {
     "root_readme": "third-party/blackmatrix7/README.md",
     "root_readme_sha256": "22cf4c930b6341d747a5de1896367091421e64b43cc6ef4585075dd9a86e8ba7",

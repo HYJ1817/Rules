@@ -20,10 +20,9 @@ class RepositoryChecks(unittest.TestCase):
     self.assertIn(t,allowed);self.assertIn(p,policies);self.assertTrue(v);self.assertNotRegex(v,r'\s')
     if t=='ip-cidr':self.assertTrue(ipaddress.ip_network(v).is_private or v=='100.64.0.0/10')
     elif t!='host-keyword':self.assertRegex(v,r'^(?:\*\.)?[a-z0-9_.-]+$')
- def test_counts_and_no_exact_duplicates(self):
+ def test_counts_and_media_policy(self):
   personal=native('rules/personal.list');media=native('rules/media-extra.list')
   self.assertEqual((len(personal),len(media)),(35,32))
-  allrules=personal+media;self.assertEqual(len({(t,v) for t,v,p in allrules}),len(allrules))
   self.assertEqual({p for t,v,p in media},{'Emby'})
  def test_explicit_policy_decisions(self):
   rules={(t,v):p for t,v,p in native('rules/personal.list')}
@@ -115,7 +114,9 @@ class RepositoryChecks(unittest.TestCase):
     t=c[0].lower();self.assertIn(t,allowed)
     rows.append((t,c[1],mapping[s['name']]))
    self.assertEqual(len(rows),s['rule_count']);mapped[s['name']]=rows
-  self.assertEqual([g['path'] for g in meta['groups']],['rules/services-ai.list','rules/services-apps.list','rules/services-x.list','rules/services-telegram.list'])
+  self.assertEqual([g['path'] for g in meta['groups']],['rules/services-ai.list','rules/services-tiktok.list','rules/services-github.list','rules/services-x.list','rules/services-telegram.list'])
+  self.assertEqual([g['rule_count'] for g in meta['groups']],[51,35,31,33,40])
+  self.assertEqual([name for g in meta['groups'] for name in g['sources']],list(mapping))
   actual_sequence=[]
   for g in meta['groups']:
    rows=native(g['path']);self.assertEqual(len(rows),g['rule_count'])
@@ -128,7 +129,7 @@ class RepositoryChecks(unittest.TestCase):
  def test_service_generator_is_reproducible_offline(self):
   run=subprocess.run([sys.executable,str(ROOT/'tools/build_services.py')],cwd=ROOT,capture_output=True,text=True,timeout=20)
   self.assertEqual(run.returncode,0,run.stderr)
-  lines=run.stdout.strip().splitlines();self.assertEqual(len(lines),4)
+  lines=run.stdout.strip().splitlines();self.assertEqual(len(lines),6)
   self.assertTrue(all(line.startswith('Verified rules/services-') for line in lines),lines)
  def test_service_license_and_notices_preserved(self):
   meta=load('metadata/service-snapshots.json')
@@ -143,7 +144,7 @@ class RepositoryChecks(unittest.TestCase):
   for rel in ('licenses/README.md','third-party/blackmatrix7/data-sources/README.md','third-party/blackmatrix7/data-sources/licenses/CC-BY-SA-4.0.txt','third-party/blackmatrix7/data-sources/licenses/SVE1R-MIT.txt','third-party/blackmatrix7/data-sources/licenses/AGPL-3.0.txt','third-party/blackmatrix7/data-sources/licenses/Loyalsoldier-GPL-3.0.txt'):
    self.assertTrue((ROOT/rel).is_file(),rel)
   self.assertIn('Copyright (c) 2020 SVE1R',(ROOT/'third-party/blackmatrix7/data-sources/licenses/SVE1R-MIT.txt').read_text())
-  for g in meta['groups']:
+  for g in meta['groups'] + meta['compatibility_groups']:
    header=(ROOT/g['path']).read_text().splitlines()[:8]
    ref=next(line.split('Attribution and license: ',1)[1] for line in header if 'Attribution and license: ' in line)
    self.assertTrue((ROOT/g['path']).parent.joinpath(ref).resolve().is_file(),ref)

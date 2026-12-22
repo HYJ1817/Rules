@@ -4,7 +4,9 @@
 # Modifications (2026-12-16): grouped, policy bound, type lowercased, spacing normalized.
 # Source commit: 0b6897dc17e0c513d25449c935a9694818e32f0c
 # Attribution and license: ../licenses/blackmatrix7-GPL-2.0.txt
-# 混合策略文件，不添加统一 force-policy；不要随意跨组合并或调整顺序。
+# Modifications (2026-12-23): split TikTok/GitHub; retain generated compatibility entry.
+# 自动生成：python3 tools/build_services.py --write；不要直接编辑。
+# 单一策略 X/Facebook；引用时可设 force-policy=X/Facebook；保留组间顺序。
 
 # === Twitter -> X/Facebook ===
 # https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/Twitter/Twitter.list

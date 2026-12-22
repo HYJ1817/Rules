@@ -1,0 +1,96 @@
+{
+  "scope": "Canonical public three-column lists only; ordered domain probes do not emulate the QX kernel or matching optimization",
+  "resource_order": [
+    "rules/personal.list",
+    "rules/media-extra.list",
+    "rules/services-ai.list",
+    "rules/services-tiktok.list",
+    "rules/services-github.list",
+    "rules/services-x.list",
+    "rules/services-telegram.list"
+  ],
+  "match_fields": ["path", "rule_type", "value", "policy"],
+  "exact_conflicts": [
+    {
+      "rule_type": "host-suffix",
+      "value": "grok.com",
+      "reason": "Personal AI exception intentionally precedes the fixed Twitter snapshot; do not remove or reorder either rule",
+      "ordered_matches": [
+        ["rules/personal.list", "host-suffix", "grok.com", "AI"],
+        ["rules/services-x.list", "host-suffix", "grok.com", "X/Facebook"]
+      ]
+    }
+  ],
+  "domain_cases": [
+    {
+      "domain": "grok.com",
+      "expected_policy": "AI",
+      "reason": "Registered exact conflict: personal AI before X snapshot",
+      "ordered_matches": [
+        ["rules/personal.list", "host-suffix", "grok.com", "AI"],
+        ["rules/services-x.list", "host-suffix", "grok.com", "X/Facebook"]
+      ]
+    },
+    {
+      "domain": "api.grok.com",
+      "expected_policy": "AI",
+      "reason": "AI suffix exception includes subdomains",
+      "ordered_matches": [
+        ["rules/personal.list", "host-suffix", "grok.com", "AI"],
+        ["rules/services-x.list", "host-suffix", "grok.com", "X/Facebook"]
+      ]
+    },
+    {
+      "domain": "grok.x.com",
+      "expected_policy": "AI",
+      "reason": "Specific AI suffix precedes both X parent suffixes",
+      "ordered_matches": [
+        ["rules/personal.list", "host-suffix", "grok.x.com", "AI"],
+        ["rules/personal.list", "host-suffix", "x.com", "X/Facebook"],
+        ["rules/services-x.list", "host-suffix", "x.com", "X/Facebook"]
+      ]
+    },
+    {
+      "domain": "x.com",
+      "expected_policy": "X/Facebook",
+      "reason": "Same-policy overlap is allowed",
+      "ordered_matches": [
+        ["rules/personal.list", "host-suffix", "x.com", "X/Facebook"],
+        ["rules/services-x.list", "host-suffix", "x.com", "X/Facebook"]
+      ]
+    },
+    {
+      "domain": "aweme-lq.snssdk.com",
+      "expected_policy": "direct",
+      "reason": "Personal direct suffix and wildcard precede the unchanged TikTok parent suffix",
+      "ordered_matches": [
+        ["rules/personal.list", "host-suffix", "aweme-lq.snssdk.com", "direct"],
+        ["rules/personal.list", "host-wildcard", "*.snssdk.com", "direct"],
+        ["rules/services-tiktok.list", "host-suffix", "snssdk.com", "TikTok"]
+      ]
+    },
+    {
+      "domain": "api.snssdk.com",
+      "expected_policy": "direct",
+      "reason": "Personal wildcard intentionally precedes TikTok suffix for subdomains",
+      "ordered_matches": [
+        ["rules/personal.list", "host-wildcard", "*.snssdk.com", "direct"],
+        ["rules/services-tiktok.list", "host-suffix", "snssdk.com", "TikTok"]
+      ]
+    },
+    {
+      "domain": "snssdk.com",
+      "expected_policy": "TikTok",
+      "reason": "Wildcard does not match the apex; keep TikTok snapshot unchanged",
+      "ordered_matches": [
+        ["rules/services-tiktok.list", "host-suffix", "snssdk.com", "TikTok"]
+      ]
+    },
+    {
+      "domain": "notgrok.com",
+      "expected_policy": null,
+      "reason": "Suffix boundary must not broaden the Grok exception",
+      "ordered_matches": []
+    }
+  ]
+}

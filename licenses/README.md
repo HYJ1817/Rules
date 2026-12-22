@@ -4,16 +4,17 @@
 
 ## 上游许可与声明
 
-四组服务列表取自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的固定提交 `0b6897dc17e0c513d25449c935a9694818e32f0c`，对应原文件为：
+五组服务列表及自动生成兼容入口取自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的固定提交 `0b6897dc17e0c513d25449c935a9694818e32f0c`，对应原文件为：
 
 | 本仓列表 | 上游原文件 | 匹配类型 | 绑定策略 |
 |---|---|---|---|
 | `rules/services-ai.list` | `rule/QuantumultX/OpenAI/OpenAI.list`、`Claude/Claude.list`、`Gemini/Gemini.list` | 51 条 | 全部 `AI` |
-| `rules/services-apps.list` | `rule/QuantumultX/TikTok/TikTok.list`、`GitHub/GitHub.list` | 66 条 | `TikTok`、`GitHub` |
+| `rules/services-tiktok.list` | `rule/QuantumultX/TikTok/TikTok.list` | 35 条 | 全部 `TikTok` |
+| `rules/services-github.list` | `rule/QuantumultX/GitHub/GitHub.list` | 31 条 | 全部 `GitHub` |
 | `rules/services-x.list` | `rule/QuantumultX/Twitter/Twitter.list` | 33 条 | 全部 `X/Facebook` |
 | `rules/services-telegram.list` | `rule/QuantumultX/Telegram/Telegram.list` | 40 条 | 全部 `Telegram` |
 
-以上合计 190 条；`services-ai.list` 上一行更正为 51 条（OpenAI 35、Claude 3、Gemini 13）。
+以上五组主输出合计 190 条（AI 为 OpenAI 35、Claude 3、Gemini 13）。`services-apps.list` 是 TikTok 35 条后接 GitHub 31 条的自动生成兼容入口，沿用相同 GPL-2.0 许可、来源提交及声明，不另计规则总数。
 
 - 上游根目录的 `LICENSE` 是 GNU GPL v2 全文，已原样存于 [licenses/blackmatrix7-GPL-2.0.txt](blackmatrix7-GPL-2.0.txt)。上游根 `LICENSE` 的 SHA256 为 `8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643`。
 - 上游根 `README.md` 已原样存于 [third-party/blackmatrix7/README.md](../third-party/blackmatrix7/README.md)；七篇服务 README 原样存于 [third-party/blackmatrix7/QuantumultX/](../third-party/blackmatrix7/QuantumultX/)。这些文件保留原文中的使用提示、数据来源和致谢。
@@ -21,11 +22,11 @@
 
 ## 本仓的修改
 
-- 将七份原始列表按相邻服务合并为四份固定快照，未跨合集调整顺序，未删减、收窄或去重匹配条目。
+- 最初将七份原始列表按相邻服务合并为四份固定快照，现拆分 TikTok/GitHub 为五组主输出；未跨合集调整顺序，未删减、收窄或去重匹配条目。
 - 规则类型改为小写，统一逗号后空格，把原第三列的来源策略名换成配置中实际存在的 QX 策略组名。
 - 文件头记录来源、固定提交、许可位置和修改说明；`sources/blackmatrix7/` 保留七份上游原文件及校验值。
 
-这些修改的日期为 2026-12-16。匹配值、顺序以及原有规则类型和动作语义未改；固定快照不是实时跟随上游的同步副本。
+这些初始修改的日期为 2026-12-16。2026-12-23 仅拆分 TikTok/GitHub 主输出并增加自动生成兼容入口，不更新上游提交、原始快照字节、GPL 许可原文或上游声明。匹配值、顺序以及原有规则类型和动作语义未改；固定快照不是实时跟随上游的同步副本。
 
 ## 上游列出的数据来源
 
@@ -52,4 +53,4 @@
 
 ## 使用与再分发
 
-分发或修改四组列表时，请保留上游版权及许可文本、上游声明、来源提交和本仓的修改说明，不额外限制收件人按 GPL-2.0 享有的权利。来源与校验值见 [metadata/service-snapshots.json](../metadata/service-snapshots.json) 和 [sources.md](../sources.md)。
+分发或修改五组主列表及兼容入口时，请保留上游版权及许可文本、上游声明、来源提交和本仓的修改说明，不额外限制收件人按 GPL-2.0 享有的权利。来源与校验值见 [metadata/service-snapshots.json](../metadata/service-snapshots.json) 和 [sources.md](../sources.md)。

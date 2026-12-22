@@ -4,10 +4,12 @@
 # Modifications (2026-12-16): grouped, policy bound, type lowercased, spacing normalized.
 # Source commit: 0b6897dc17e0c513d25449c935a9694818e32f0c
 # Attribution and license: ../licenses/blackmatrix7-GPL-2.0.txt
-# 混合策略文件，不添加统一 force-policy；不要随意跨组合并或调整顺序。
+# Modifications (2026-12-23): split TikTok/GitHub; retain generated compatibility entry.
+# 自动生成：python3 tools/build_services.py --write；不要直接编辑。
+# 仅供旧订阅兼容的合并入口；新配置分别引用 services-tiktok.list 和 services-github.list。
+# 混合策略文件，不添加统一 force-policy；不要与对应独立文件同时启用。
 
-# === TikTok -> TikTok ===
-# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/TikTok/TikTok.list
+# === Compatibility include: rules/services-tiktok.list ===
 host, lf16-effectcdn.byteeffecttos-g.com, TikTok
 host, lf16-pkgcdn.pitaya-clientai.com, TikTok
 host, p16-tiktokcdn-com.akamaized.net, TikTok
@@ -44,8 +46,7 @@ host-keyword, musical.ly, TikTok
 host-keyword, tiktok, TikTok
 user-agent, TikTok*, TikTok
 
-# === GitHub -> GitHub ===
-# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/QuantumultX/GitHub/GitHub.list
+# === Compatibility include: rules/services-github.list ===
 host-suffix, atom.io, GitHub
 host-suffix, dependabot.com, GitHub
 host-suffix, ghcr.io, GitHub
